@@ -50,6 +50,7 @@ real value.
 | `TS_OAUTH_CLIENT_ID` | one of the two sources | Tailscale OAuth client for per-start key minting |
 | `TS_OAUTH_CLIENT_SECRET` | with the ID | OAuth client secret (never in this repo) |
 | `TS_AUTHKEY` | fallback source | Stored Tailscale auth key, used when OAuth is unset |
+| `TS_DEVICE_TAG` | with a tagged OAuth client | Tag the minted key carries (the node is tag-owned) |
 | `TS_HOSTNAME` | no | Tailnet hostname for this node |
 | `PORT` | set by Render | HTTP responder port |
 | `FORWARD_SOCKS_PORT` | no | SOCKS5 listen port (default 1055) |
