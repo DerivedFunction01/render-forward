@@ -7,7 +7,18 @@
 # a loopback port distinct from the forward endpoint's port.
 set -eu
 
-: "${TS_AUTHKEY:?TS_AUTHKEY must be set (a Tailscale auth key)}"
+# Identity: with an OAuth client in the environment, bootstrap
+# mints a one-off auth key and clears the stale nodes earlier
+# starts left (the filesystem is ephemeral, so every start is a
+# new node; clearing first keeps the node name stable). Without
+# OAuth, a stored TS_AUTHKEY is the join credential.
+AUTHKEY="${TS_AUTHKEY:-}"
+if [ -n "${TS_OAUTH_CLIENT_ID:-}" ] && [ -n "${TS_OAUTH_CLIENT_SECRET:-}" ]; then
+  if BOOTSTRAP_KEY="$(python3 /app/service/tailnet_bootstrap.py)"; then
+    AUTHKEY="$BOOTSTRAP_KEY"
+  fi
+fi
+: "${AUTHKEY:?an auth key source must be set (TS_OAUTH_CLIENT_ID and TS_OAUTH_CLIENT_SECRET, or TS_AUTHKEY)}"
 STATE_DIR="${TS_STATE_DIR:-/var/lib/tailscale}"
 SOCKET="/var/run/tailscale/tailscaled.sock"
 TAILNET_PROXY_PORT="${TS_PROXY_PORT:-1056}"
@@ -29,7 +40,7 @@ for _ in $(seq 1 50); do
   sleep 0.2
 done
 
-UP_ARGS="--auth-key=${TS_AUTHKEY} --accept-dns=false"
+UP_ARGS="--auth-key=${AUTHKEY} --accept-dns=false"
 if [ -n "${TS_HOSTNAME:-}" ]; then
   UP_ARGS="$UP_ARGS --hostname=${TS_HOSTNAME}"
 fi

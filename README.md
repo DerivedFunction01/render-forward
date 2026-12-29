@@ -47,7 +47,9 @@ real value.
 
 | Variable | Required | Meaning |
 | --- | --- | --- |
-| `TS_AUTHKEY` | yes | Tailscale auth key for the node |
+| `TS_OAUTH_CLIENT_ID` | one of the two sources | Tailscale OAuth client for per-start key minting |
+| `TS_OAUTH_CLIENT_SECRET` | with the ID | OAuth client secret (never in this repo) |
+| `TS_AUTHKEY` | fallback source | Stored Tailscale auth key, used when OAuth is unset |
 | `TS_HOSTNAME` | no | Tailnet hostname for this node |
 | `PORT` | set by Render | HTTP responder port |
 | `FORWARD_SOCKS_PORT` | no | SOCKS5 listen port (default 1055) |
@@ -57,6 +59,12 @@ real value.
 | `WAKE_BUDGET_SECS` | client only | Wake budget in seconds (default 90) |
 
 ## Setup and deploy
+
+Each start is a fresh node because the container filesystem is
+ephemeral. With the OAuth pair set, `service/tailnet_bootstrap.py`
+deletes the stale nodes earlier starts left under the hostname
+and mints a one-off auth key per start, so the node name stays
+stable across cold starts and no stored key can expire.
 
 `scripts/setup_render.sh` creates the service from `render.yaml`
 and sets non-secret environment variables by name; secret values

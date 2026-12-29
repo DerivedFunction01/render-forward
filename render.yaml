@@ -11,6 +11,10 @@ services:
     region: oregon
     healthCheckPath: /healthz
     envVars:
+      - key: TS_OAUTH_CLIENT_ID
+        sync: false
+      - key: TS_OAUTH_CLIENT_SECRET
+        sync: false
       - key: TS_AUTHKEY
         sync: false
       - key: TS_HOSTNAME
