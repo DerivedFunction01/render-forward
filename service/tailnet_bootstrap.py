@@ -71,16 +71,18 @@ def _delete_stale(opener, token: str, hostname: str) -> None:
 
 
 def _mint_key(opener, token: str) -> str:
+    create = {
+        "reusable": False,
+        "ephemeral": False,
+        "preauthorized": True,
+    }
+    tag = os.environ.get("TS_DEVICE_TAG", "")
+    if tag:
+        # A tagged OAuth client may only mint keys carrying its
+        # own tags; the joined node is then owned by the tag.
+        create["tags"] = [tag]
     body = {
-        "capabilities": {
-            "devices": {
-                "create": {
-                    "reusable": False,
-                    "ephemeral": False,
-                    "preauthorized": True,
-                }
-            }
-        },
+        "capabilities": {"devices": {"create": create}},
         "expirySeconds": KEY_EXPIRY_SECONDS,
     }
     return _call(opener, "POST", "/tailnet/-/keys", token, body)["key"]
