@@ -41,24 +41,20 @@
 | --- | --- | --- |
 | `TS_HOSTNAME` | script / blueprint | `render-forward` |
 | `FORWARD_SOCKS_PORT` | script / blueprint | `1055` |
-| `TS_AUTHKEY` | waiting item 1 | (secret, never in this repo) |
+| `TS_OAUTH_CLIENT_ID` | dashboard | (the trust credential's ID) |
+| `TS_OAUTH_CLIENT_SECRET` | dashboard | (secret, never in this repo) |
+| `TS_DEVICE_TAG` | blueprint | the service's tailnet tag |
+| `TS_AUTHKEY` | dashboard | (fallback join key, secret) |
 | `PORT` | Render | (assigned by the platform) |
 
-## Waiting items (account holder only)
+## Standing credentials
 
-1. Tailscale auth key: in the Tailscale admin console, Settings,
-   Keys, generate an auth key (reusable is appropriate for a
-   service that rejoins after every spin-down), then set it as
-   the service's `TS_AUTHKEY` environment variable in the Render
-   dashboard, or hand it to the setup script's environment. Also
-   disable key expiry for the resulting node (Machines, the
-   node's menu, Disable key expiry), so a spun-down service is
-   not locked out when its key ages.
-2. Render sign-in and approvals: sign in to Render (a saved login
-   exists for the account), approve the GitHub connection if the
-   blueprint flow asks, and create an API key if the scripted API
-   route is wanted. Any approval card the flow raises inside the
-   account holder's away window is expected-waiting, not a stall.
+The service joins per start through the OAuth trust
+credential named for the service in the Tailscale console
+(scopes: devices core and auth keys, write, both bound to the
+service tag); the bootstrap flow is in the verification record
+below. The stored `TS_AUTHKEY` is a fallback only. No account
+holder items are outstanding.
 
 ## Verification record
 
@@ -97,6 +93,22 @@
   address, not a residential one: the forward works, with the
   exit property decision 0001 states. Addresses themselves are
   environment facts and are not recorded here.
-- Wake test: the cold form (ping from spun-down, measure time
-  to tailnet-reachable against the 90 second budget) is armed
-  and its measured result lands here when it completes.
+- Per-start identity: the first cold start exposed the defect
+  this design now cures: ephemeral state meant the restart
+  registered as a suffixed node at a new address while the
+  original stood stale. The cure is `service/tailnet_bootstrap.py`
+  in the entrypoint: with a Tailscale OAuth client in the
+  environment (scopes: devices core write, auth keys write,
+  both bound to the service's own tag), each start exchanges
+  the client for a token, deletes the stale nodes under the
+  service hostname, and mints a one-off preauthorized auth key
+  carrying the service tag. The stored `TS_AUTHKEY` remains as
+  a fallback join credential only.
+- Wake test (cold, measured): from spun-down (the edge answered
+  502), a public wake ping brought the service up and the
+  SOCKS endpoint answered a tailnet peer after 37.1 seconds,
+  inside the 90 second budget. The woken start had deleted the
+  previous node and registered with the clean service name;
+  exactly one node for the service stood in the tailnet before
+  and after. A forwarded request in the same pass again exited
+  from the hosting provider's address range.
