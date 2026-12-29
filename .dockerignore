@@ -1,0 +1,6 @@
+.git
+var/
+__pycache__/
+*.pyc
+.env
+denylist.txt
