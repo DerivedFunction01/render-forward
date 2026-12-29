@@ -1,4 +1,4 @@
-# tailnet-render-forward
+# render-forward
 
 A Tailscale forward that runs as a Render web service.
 

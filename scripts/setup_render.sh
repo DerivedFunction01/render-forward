@@ -24,7 +24,7 @@ set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 API="https://api.render.com/v1"
 AUTH="Authorization: Bearer $RENDER_API_KEY"
-SERVICE_NAME="tailnet-render-forward"
+SERVICE_NAME="render-forward"
 
 REPO_URL="${GITHUB_REPO_URL:-$(git -C "$ROOT" remote get-url origin)}"
 
@@ -46,7 +46,7 @@ import json, sys
 owner_id, repo = sys.argv[1], sys.argv[2]
 print(json.dumps({
     "type": "web_service",
-    "name": "tailnet-render-forward",
+    "name": "render-forward",
     "ownerId": owner_id,
     "repo": repo,
     "branch": "main",
@@ -76,7 +76,7 @@ import json, os, sys, urllib.request
 service_id = sys.argv[1]
 api = "https://api.render.com/v1"
 variables = [
-    {"key": "TS_HOSTNAME", "value": "tailnet-render-forward"},
+    {"key": "TS_HOSTNAME", "value": "render-forward"},
     {"key": "FORWARD_SOCKS_PORT", "value": "1055"},
 ]
 if os.environ.get("TS_AUTHKEY"):

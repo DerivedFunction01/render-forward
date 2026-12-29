@@ -5,7 +5,7 @@
 # time from the caller's environment.
 services:
   - type: web
-    name: tailnet-render-forward
+    name: render-forward
     runtime: docker
     plan: free
     region: oregon
@@ -14,6 +14,6 @@ services:
       - key: TS_AUTHKEY
         sync: false
       - key: TS_HOSTNAME
-        value: tailnet-render-forward
+        value: render-forward
       - key: FORWARD_SOCKS_PORT
         value: "1055"

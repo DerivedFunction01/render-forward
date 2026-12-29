@@ -39,7 +39,7 @@
 
 | Variable | Set by | Value |
 | --- | --- | --- |
-| `TS_HOSTNAME` | script / blueprint | `tailnet-render-forward` |
+| `TS_HOSTNAME` | script / blueprint | `render-forward` |
 | `FORWARD_SOCKS_PORT` | script / blueprint | `1055` |
 | `TS_AUTHKEY` | waiting item 1 | (secret, never in this repo) |
 | `PORT` | Render | (assigned by the platform) |
