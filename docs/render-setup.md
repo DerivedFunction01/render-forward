@@ -83,7 +83,20 @@
 - First deploy runtime: exited at startup on the unset
   `TS_AUTHKEY`, exactly waiting item 1; no other failure. The
   entrypoint's refusal is the designed behavior.
-- Wake test: waiting on waiting item 1. Form: from cold, run
-  `scripts/wake_forward.py` with the service's public URL and
-  tailnet address in its environment; record the measured time
-  to tailnet-reachable here.
+- Auth key and live deploy: on the account holder's direct
+  instruction, the key was generated in the Tailscale admin
+  console (reusable, non-ephemeral) and set on the service
+  inside one browser session; the value never entered this repo
+  or the chat. The redeploy reached Live, the health check
+  answers 200, the node stands Connected in the tailnet with
+  key expiry disabled, and waiting item 1 is discharged.
+- End-to-end forward test (warm): from a tailnet peer, the
+  node's HTTP responder answered over the tailnet, the SOCKS5
+  greeting and CONNECT succeeded, and a forwarded request to a
+  public echo service returned a hosting-provider egress
+  address, not a residential one: the forward works, with the
+  exit property decision 0001 states. Addresses themselves are
+  environment facts and are not recorded here.
+- Wake test: the cold form (ping from spun-down, measure time
+  to tailnet-reachable against the 90 second budget) is armed
+  and its measured result lands here when it completes.
