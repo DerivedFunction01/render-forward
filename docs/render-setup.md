@@ -63,16 +63,27 @@
 ## Verification record
 
 - Repo gate: `python3 check.py --all` green (ruff clean, scanners
-  31/31 clean, 5 tests passed).
-- Docker image build: attempted on the authoring machine with a
-  temporary dockerd; the build is blocked there at the base-image
-  pull (the egress proxy drops registry TLS for Docker Hub, GHCR,
-  and the GCR mirror alike), and the local venue machines read
-  off-mesh at placement time. The production build is Render's
-  own build of this Dockerfile at service creation; its result
-  lands here when the service exists.
-- Wake test: waiting on waiting item 1 and on the service
-  existing. Form: from cold, run `scripts/wake_forward.py` with
-  the service's public URL and tailnet address in its
-  environment; record the measured time to tailnet-reachable
-  here.
+  31/31 clean, 5 tests passed). Layout check clean against the
+  pushed tree; starter sync recheck 64 ok, 0 problems.
+- Service created: the dashboard blueprint route (named fallback
+  above) is the route that worked: the repo was already
+  authorized, no new GitHub App install was requested, and the
+  blueprint created the service at the rename commit with every
+  setting in the table above. The service's own URL and ID live
+  in the dashboard and in the consumer's environment, not here.
+- Docker image build: Render's build of this Dockerfile
+  succeeded at the first deploy (build and layer push completed,
+  then "Deploying"). A local build was also attempted on the
+  authoring machine with a temporary dockerd and is blocked
+  there at the base-image pull (the egress proxy drops registry
+  TLS for Docker Hub, GHCR, and the GCR mirror alike); the local
+  venue machines read off-mesh at placement time. The Render
+  build is the production build and it stands as the build
+  verification.
+- First deploy runtime: exited at startup on the unset
+  `TS_AUTHKEY`, exactly waiting item 1; no other failure. The
+  entrypoint's refusal is the designed behavior.
+- Wake test: waiting on waiting item 1. Form: from cold, run
+  `scripts/wake_forward.py` with the service's public URL and
+  tailnet address in its environment; record the measured time
+  to tailnet-reachable here.
