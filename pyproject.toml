@@ -1,0 +1,44 @@
+# Project metadata and tool configuration: the one tooling seam.
+#
+# The gate syncs down from the spec-driven starter; this file
+# carries the pinned development toolchain and the ruff + pytest
+# configuration the synced check.py reads. The service itself is
+# stdlib-only Python plus shell, so there are no runtime
+# dependencies.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tailnet-render-forward"
+version = "0.1.0"
+description = "A Tailscale forward that runs as a Render web service"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "ruff==0.17.2",
+    "pytest==9.1.1",
+    "pytest-xdist==3.8.0",
+    "pytest-timeout==2.4.0",
+]
+
+[tool.setuptools]
+packages = []
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"init_venv.py" = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+timeout = 60
