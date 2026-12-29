@@ -1,18 +1,7 @@
 """Wake the forward service and wait until its SOCKS endpoint answers.
-
-The service sleeps when idle. This client pings its public URL
-(which starts the spin-up), then probes the SOCKS endpoint over
-the tailnet, all inside one budget (default 90 seconds: about a
-minute of platform spin-up plus the tailnet join).
-
-Environment:
-  FORWARD_PUBLIC_URL    public URL of the service (wake target)
-  FORWARD_TAILNET_HOST  tailnet address of the node (probe target)
-  FORWARD_SOCKS_PORT    SOCKS port on the node (default 1055)
-  WAKE_BUDGET_SECS      total budget in seconds (default 90)
-
-Exit code 0 means the forward answered a SOCKS5 greeting inside
-the budget; 1 means the budget expired.
+Pings the public URL (starting spin-up), then probes the SOCKS endpoint over
+the tailnet inside one budget. Env: FORWARD_PUBLIC_URL, FORWARD_TAILNET_HOST,
+FORWARD_SOCKS_PORT (1055), WAKE_BUDGET_SECS (90). Exit 0: answered. 1: expired.
 """
 
 from __future__ import annotations

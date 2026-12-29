@@ -15,7 +15,7 @@ endpoint. This is the service `render.yaml` declares.
 
 ## Basis
 
-Render's own documentation and pricing, read 2026-12-29:
+Render's own documentation and pricing, read at adoption:
 
 - Only web services on the Free compute plan spin down after
   inactivity (15 minutes without inbound traffic) and spin up on

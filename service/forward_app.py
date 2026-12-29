@@ -1,16 +1,7 @@
-"""Forward listeners: the HTTP responder and the SOCKS5 server.
-
-Stdlib only. The HTTP responder answers wake pings and the
-platform health check on $PORT. The SOCKS5 server is the forward
-endpoint: in tailscaled's userspace networking mode, connections
-from tailnet peers are forwarded to the same port on localhost,
-and this server dials each requested destination out through the
-container's own network egress.
-
-Access boundary: tailnet membership. Render routes public traffic
-only to $PORT, so the SOCKS port is reachable only by tailnet
-peers and inside the container; the server therefore offers the
-SOCKS5 no-authentication method and no other.
+"""Forward listeners: HTTP responder and SOCKS5 server, stdlib only.
+HTTP answers wake pings and the health check on $PORT; SOCKS5 is the forward
+endpoint, reached by tailnet peers through tailscaled's userspace forwarding.
+It dials out through the container's egress; access is tailnet membership.
 """
 
 from __future__ import annotations
@@ -87,6 +78,15 @@ def _relay(left: socket.socket, right: socket.socket) -> None:
 
 def handle_socks_client(conn: socket.socket) -> None:
     """Run one SOCKS5 CONNECT session on an accepted connection."""
+    try:
+        _run_socks_client(conn)
+    except (ConnectionError, OSError):
+        return
+    finally:
+        conn.close()
+
+
+def _run_socks_client(conn: socket.socket) -> None:
     with conn:
         header = _recv_exact(conn, 2)
         if header[0] != SOCKS_VERSION:
@@ -125,17 +125,29 @@ class SocksServer:
         self._socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self._socket.bind((host, port))
         self._socket.listen(128)
+        self._socket.settimeout(0.5)
+        self._stopped = False
         self.host, self.port = self._socket.getsockname()[:2]
 
     def serve_forever(self) -> None:
-        while True:
-            conn, _ = self._socket.accept()
+        while not self._stopped:
+            try:
+                conn, _ = self._socket.accept()
+            except TimeoutError:
+                continue
+            except OSError:
+                return
             thread = threading.Thread(
                 target=handle_socks_client, args=(conn,), daemon=True
             )
             thread.start()
 
     def close(self) -> None:
+        self._stopped = True
+        try:
+            self._socket.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
         self._socket.close()
 
 
