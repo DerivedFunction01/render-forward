@@ -7,6 +7,7 @@ artifact; labels pass, prose convicts.
 
 from __future__ import annotations
 
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from backend.foundation.scanners.base import Finding, Scanner
 from backend.foundation.scanners.files import rel, walk_tracked
 
 WORD_BAR = 10
+CONFIG_PATH = Path("tools/gate/scanner-config.json")
 TOKENS = {
     "caption",
     "annotation",
@@ -101,8 +103,25 @@ class _CaptionParser(HTMLParser):
             self._words.extend(data.split())
 
 
+def _word_bar(root: Path) -> int:
+    """The configured bar, else the default.
+
+    The tracked scanner-config file carries the value;
+    an absent or invalid value reads as the default.
+    """
+    try:
+        data = json.loads((root / CONFIG_PATH).read_text(encoding="utf-8"))
+        value = data["artifact_annotation"]["word_bar"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return WORD_BAR
+    if isinstance(value, int) and not isinstance(value, bool) and value > 0:
+        return value
+    return WORD_BAR
+
+
 def scan(root: Path) -> list[Finding]:
     findings: list[Finding] = []
+    bar = _word_bar(root)
     for path in walk_tracked(root, (".html",)):
         try:
             text = path.read_text(encoding="utf-8")
@@ -111,7 +130,7 @@ def scan(root: Path) -> list[Finding]:
         parser = _CaptionParser()
         parser.feed(text)
         for line, words in parser.hits:
-            if words >= WORD_BAR:
+            if words >= bar:
                 findings.append(
                     Finding(
                         scanner="artifact_annotation",
