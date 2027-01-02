@@ -53,6 +53,7 @@ apparatus.
 
 - [The inline class](#the-inline-class)
 - [Staffing](#staffing)
+- [Capability grants and dispatch](#capability-grants-and-dispatch)
 - [Blocked states and claimed instructions](#blocked-states-and-claimed-instructions)
 - [Waits on external conditions](#waits-on-external-conditions)
 - [The goal contract](#the-goal-contract)
@@ -518,6 +519,60 @@ program that reads done does not clear while its trees
 stand unlanded, and a standing tree with no armed row
 and no done work is an unarmed-work row. A retiring tree
 after a verified landing corroborates the disarm.
+
+## Capability grants and dispatch
+
+Dispatch is delegation: an actor sent to work — a
+coding agent, a lane, a tool run — holds only the
+capabilities its dispatch grants. Consequential
+capabilities stand on a checklist, and every entry
+is denied unless an explicit owner preference grants
+it: default-deny, granted by name, never by
+implication.
+
+The checklist's classes:
+
+- Git access, as a ladder: local bundle only;
+  read-only; push under a scoped token; standing
+  push. A grant names its rung, and work needing a
+  higher rung needs a new grant.
+- Worktree division: trees staged by the dispatching
+  seat, or created by the dispatched actor itself.
+- Role: code, plan, ask, research, orchestrate —
+  each granted separately. An executor stays an
+  executor unless orchestration is granted.
+- Production acts: system pushes, deploys, and
+  writes to standing stores and buckets, each named
+  in its grant.
+- Environment class: demo, where the actor may do
+  anything, the class existing to test everything;
+  mock, restricted, where fixture specimens stand in
+  for real systems; production, where the grant
+  restrictions stand entire. Access classes ride the
+  same form: look and research are lesser grants
+  than use.
+
+One grant form serves every consumer: the
+capability-grant form the attention system already
+carries — a named capability, its grantor, its
+scope, standing or one-shot — is the shared form,
+and dispatch invents no second one. A dispatch is
+the same rules delegated to another actor.
+
+Enforcement stands at dispatch: the dispatcher
+prices the brief against the checklist before the
+run starts, and a brief requiring an ungranted
+capability is refused at assignment and re-routed,
+never discovered mid-run. A run observed exercising
+an ungranted capability is a dispatch defect of the
+dispatching seat.
+
+Standing grants bind as preference overlays: an
+owner's grants live in an untracked preference
+overlay on their own machine and harness, beside
+the other preference bindings. Tracked text carries
+the classes and the semantics only, never an
+owner's grant literals.
 
 ## Blocked states and claimed instructions
 
