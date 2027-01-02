@@ -14,7 +14,14 @@ from backend.foundation.scanners.base import Finding, Scanner
 from backend.foundation.scanners.files import rel, walk_tracked
 
 WORD_BAR = 10
-TOKENS = {"caption", "annotation", "explainer", "commentary"}
+TOKENS = {
+    "caption",
+    "annotation",
+    "explainer",
+    "commentary",
+    "note",
+    "hint",
+}
 _VOID = {
     "area",
     "base",
