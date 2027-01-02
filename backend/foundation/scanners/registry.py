@@ -8,6 +8,9 @@ Consumers import ``ALL_SCANNERS`` from this leaf module.
 from __future__ import annotations
 
 from backend.foundation.scanners.base import Scanner
+from backend.foundation.scanners.content.artifact_annotation import (
+    SCANNER as ARTIFACT_ANNOTATION_SCANNER,
+)
 from backend.foundation.scanners.content.denylist import SCANNER as DENYLIST_SCANNER
 from backend.foundation.scanners.content.estimates import SCANNER as ESTIMATES_SCANNER
 from backend.foundation.scanners.content.harness_binding import (
@@ -19,6 +22,9 @@ from backend.foundation.scanners.content.living_dates import (
 )
 from backend.foundation.scanners.content.portability import (
     SCANNER as PORTABILITY_SCANNER,
+)
+from backend.foundation.scanners.content.programme_tokens import (
+    SCANNER as PROGRAMME_TOKENS_SCANNER,
 )
 from backend.foundation.scanners.content.prose_length import (
     SCANNER as PROSE_LENGTH_SCANNER,
@@ -92,6 +98,8 @@ ALL_SCANNERS: tuple[Scanner, ...] = (
     LENGTH_SCANNER,
     PORTABILITY_SCANNER,
     DENYLIST_SCANNER,
+    PROGRAMME_TOKENS_SCANNER,
+    ARTIFACT_ANNOTATION_SCANNER,
     LAYERS_SCANNER,
     NO_REEXPORT_SCANNER,
     SETTINGS_SEAM_SCANNER,
