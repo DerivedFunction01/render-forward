@@ -552,12 +552,11 @@ The checklist's classes:
   same form: look and research are lesser grants
   than use.
 
-One grant form serves every consumer: the
-capability-grant form the attention system already
-carries — a named capability, its grantor, its
-scope, standing or one-shot — is the shared form,
-and dispatch invents no second one. A dispatch is
-the same rules delegated to another actor.
+One grant form serves every consumer: the shared
+capability-grant form (docs/method/capability-grants.md)
+is the one form, and dispatch invents no second one.
+A dispatch is the same rules delegated to another
+actor.
 
 Enforcement stands at dispatch: the dispatcher
 prices the brief against the checklist before the
@@ -2022,7 +2021,9 @@ shape — a named, open residue, not a silent gap.
 Apparatus: the deployment's auto-rule engine. These
 rules bind where such an engine evaluates records into
 acts; elsewhere they bind vacuously under the front
-matter's declaration.
+matter's declaration. The grants these rules promote
+take the shared capability-grant form
+(docs/method/capability-grants.md).
 
 **Shadow-first discipline.** Any action may be promoted to
 an automatic rule by a deliberate promotion act, and every
